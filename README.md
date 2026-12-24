@@ -1,6 +1,6 @@
 # Canfetti 🎊
 
-Celebrate more with this HTML5 canvas enabled confetti library 🎊 Build to be fast, easy to use and lightweight (~3kb minified and gzipped)
+Celebrate more with this HTML5 canvas enabled confetti library 🎊 Built to be fast, easy to use and lightweight (less than 2kb minified and gzipped)
 
 Celebrate _right now_ at the [demo page](https://danielsneijers.github.io/canfetti/)
 
@@ -8,10 +8,13 @@ Celebrate _right now_ at the [demo page](https://danielsneijers.github.io/canfet
 
 ## Basic example
 
+Copy a build from the [dist](/dist) folder into your project: `canfetti.mjs` for `import`, or `canfetti.js` for `require` and `<script>` tags (available as the global `Canfetti`).
+
 Using the code snippet below will render a full screen stream of confetti on a canvas.
 
 ```js
-const Canfetti = require('./canfetti.js');
+import Canfetti from './canfetti.mjs';
+
 const myCanfetti = new Canfetti({ canvasId: 'some-canvas-id' });
 
 myCanfetti.startStream();
@@ -35,8 +38,9 @@ The canvas is sized to fill the window. Position it behind your content, so the 
 ### Constructor Options
 
 The Canfetti constructor (e.g. `new Canfetti()`) has the following options
-| Option | Type | Default | Description |
-|------------|--------|------------|------------------------------------------------------------|
+
+| Option     | Type   | Default    | Description                                                |
+| ---------- | ------ | ---------- | ---------------------------------------------------------- |
 | `canvasId` | string | 'canfetti' | ID of the canvas HTMLElement that will render the confetti |
 
 ### Instance methods
@@ -59,6 +63,19 @@ const myCanfetti = new Canfetti();
 
 myCanfetti.startStream().startBurst();
 ```
+
+## Development
+
+Requires Node 22.12 or higher.
+
+| Command          | Description                                        |
+| ---------------- | -------------------------------------------------- |
+| `npm start`      | Start the demo page with hot reload                |
+| `npm test`       | Run the tests                                      |
+| `npm run lint`   | Check linting and formatting                       |
+| `npm run format` | Fix linting and formatting                         |
+| `npm run build`  | Build the library and demo page to `dist`          |
+| `npm run deploy` | Deploy the committed `dist` folder to GitHub Pages |
 
 ## License
 

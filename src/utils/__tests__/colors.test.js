@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { colors, randomColor } from '../colors';
 
 describe('Color utils', () => {

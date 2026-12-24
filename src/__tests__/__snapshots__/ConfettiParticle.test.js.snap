@@ -1,10 +1,10 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`ConfettiParticle constructor initiates with ctx and default values 1`] = `
+exports[`ConfettiParticle > constructor > initiates with ctx and default values 1`] = `
 ConfettiParticle {
   "color": "#abcdef",
-  "ctx": Object {
-    "canvas": Object {
+  "ctx": {
+    "canvas": {
       "scrollHeight": 100,
     },
     "fillRect": [MockFunction],

@@ -36,7 +36,8 @@ class Canfetti {
     this.ctx.scale(pixelRatio, pixelRatio);
   };
 
-  toggleStream = () => (this.isStreaming ? this.stopStream() : this.startStream());
+  toggleStream = () =>
+    this.isStreaming ? this.stopStream() : this.startStream();
 
   startStream = () => {
     this.isStreaming = true;
@@ -89,9 +90,10 @@ class Canfetti {
   }
 
   render = (now) => {
-    const frames = this.lastFrameTime === null
-      ? 1
-      : Math.min((now - this.lastFrameTime) / FRAME_DURATION, MAX_FRAMES);
+    const frames =
+      this.lastFrameTime === null
+        ? 1
+        : Math.min((now - this.lastFrameTime) / FRAME_DURATION, MAX_FRAMES);
 
     this.clearCanvas();
     this.emitters.forEach((emitter) => emitter.drawConfetti(frames));
