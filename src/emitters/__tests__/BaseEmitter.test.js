@@ -1,60 +1,47 @@
-// tslint:disable:no-string-literal no-any
 import BaseEmitter from '../BaseEmitter';
 
-describe('BaseEmitter', () => {
-  const fakeParticle = {};
+const createParticle = (inViewport) => ({ inViewport, draw: jest.fn() });
 
+describe('BaseEmitter', () => {
+  let visible;
+  let hidden;
   let baseEmitter;
-  let particlesArray;
 
   beforeEach(() => {
-    particlesArray = Array(10)
-      .fill(0)
-      .map(() => fakeParticle);
+    visible = [createParticle(true), createParticle(true)];
+    hidden = [createParticle(false), createParticle(false)];
 
     baseEmitter = new BaseEmitter();
-    baseEmitter.particlesArray = particlesArray;
-  });
-
-  describe('isDoneRendering', () => {
-    it('returns false on init', () => {
-      expect(baseEmitter.isDoneRendering).toBeFalsy();
-    });
-
-    it('is returns false if done rendering', () => {
-      baseEmitter.particlesOutViewport = 7;
-
-      expect(baseEmitter.isDoneRendering).toBeFalsy();
-    });
-
-    it('is returns true if done rendering', () => {
-      baseEmitter.particlesOutViewport = 10;
-
-      expect(baseEmitter.isDoneRendering).toBeTruthy();
-    });
+    baseEmitter.particlesArray = [hidden[0], visible[0], hidden[1], visible[1]];
   });
 
   describe('drawConfetti', () => {
-    beforeEach(() => {
-      baseEmitter.drawParticleWhenInViewport = jest.fn();
+    it('only draws particles in the viewport', () => {
+      baseEmitter.drawConfetti(2);
+
+      visible.forEach(({ draw }) => expect(draw).toHaveBeenCalledWith(2));
+      hidden.forEach(({ draw }) => expect(draw).not.toHaveBeenCalled());
     });
 
-    it('does not render if all particles are out of viewport', () => {
-      baseEmitter.particlesOutViewport = 10;
-
-      expect(baseEmitter.drawParticleWhenInViewport).not.toHaveBeenCalled();
-
+    it('removes particles that left the viewport', () => {
       baseEmitter.drawConfetti();
 
-      expect(baseEmitter.drawParticleWhenInViewport).not.toHaveBeenCalled();
+      expect(baseEmitter.particlesArray).toEqual(visible);
+    });
+  });
+
+  describe('isDoneRendering', () => {
+    it('is false while there are particles left', () => {
+      baseEmitter.drawConfetti();
+
+      expect(baseEmitter.isDoneRendering).toBe(false);
     });
 
-    it('does render if particles in viewport', () => {
-      expect(baseEmitter.drawParticleWhenInViewport).not.toHaveBeenCalled();
-
+    it('is true when all particles left the viewport', () => {
+      baseEmitter.particlesArray = hidden;
       baseEmitter.drawConfetti();
 
-      expect(baseEmitter.drawParticleWhenInViewport).toHaveBeenCalledTimes(10);
+      expect(baseEmitter.isDoneRendering).toBe(true);
     });
   });
 });

@@ -54,4 +54,24 @@ describe('StreamEmitter', () => {
       expect(streamEmitter.addNewParticlesToStream).toHaveBeenCalledTimes(2);
     });
   });
+
+  it('spawns particles within the visible width on high density screens', () => {
+    const ctx = { canvas: { ...mockCtx.canvas, width: window.innerWidth * 3 } };
+    const { particlesArray } = new StreamEmitter(ctx);
+
+    particlesArray.forEach(({ position }) => {
+      expect(position.x).toBeLessThan(window.innerWidth);
+    });
+  });
+
+  it('adds the same amount of particles on every refresh rate', () => {
+    const at60fps = new StreamEmitter(mockCtx);
+    const at240fps = new StreamEmitter(mockCtx);
+
+    for (let i = 0; i < 10; i += 1) at60fps.addNewParticlesToStream(1);
+    for (let i = 0; i < 40; i += 1) at240fps.addNewParticlesToStream(0.25);
+
+    expect(at60fps.particlesArray).toHaveLength(140);
+    expect(at240fps.particlesArray).toHaveLength(140);
+  });
 });

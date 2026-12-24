@@ -28,15 +28,18 @@ export default class ConfettiParticle {
     return this.position.y < this.ctx.canvas.scrollHeight;
   }
 
-  draw() {
+  draw(frames = 1) {
     if (this.inViewport) {
-      const { translateX, translateY } = this.updateParticle();
+      this.updateParticle(frames);
+
+      const centerX = this.position.x + this.sqWidth / 2;
+      const centerY = this.position.y + this.sqHeight / 2;
 
       this.ctx.save();
 
-      this.ctx.translate(translateX, translateY);
+      this.ctx.translate(centerX, centerY);
       this.ctx.rotate(degreeToRadian(this.rotationDegree));
-      this.ctx.translate(-translateX, -translateY);
+      this.ctx.translate(-centerX, -centerY);
 
       this.ctx.fillStyle = this.color;
       this.ctx.fillRect(
@@ -50,27 +53,17 @@ export default class ConfettiParticle {
     }
   }
 
-  updateParticle() {
-    this.updateRotation(randomNumberBetween0andX(15));
+  updateParticle(frames = 1) {
+    this.updateRotation(randomNumberBetween0andX(15) * frames);
     this.updateSubtractWidth();
-    this.updateSqWidth();
-
-    return this.updatePosition();
+    this.updateSqWidth(frames);
+    this.updatePosition(frames);
   }
 
-  updatePosition() {
-    const nextPosition = new Vector(
-      this.velocity.x * this.deltaTime,
-      this.velocity.y * this.deltaTime,
-    );
-
-    this.velocity.add(this.gravity).multiply(0.99);
-    this.position.add(nextPosition);
-
-    return {
-      translateX: this.sqWidth / 2 + this.position.x,
-      translateY: this.sqHeight / 2 + this.position.y,
-    };
+  // Runs for every particle on every frame, so avoid allocating objects here
+  updatePosition(frames = 1) {
+    this.position.add(this.velocity, this.deltaTime * frames);
+    this.velocity.add(this.gravity, frames).multiply(0.99 ** frames);
   }
 
   updateRotation(increment) {
@@ -87,9 +80,9 @@ export default class ConfettiParticle {
     }
   }
 
-  updateSqWidth() {
-    this.sqWidth = this.substractWidth
-      ? this.sqWidth - randomNumberBetween0andX(5)
-      : this.sqWidth + randomNumberBetween0andX(5);
+  updateSqWidth(frames = 1) {
+    const change = randomNumberBetween0andX(5) * frames;
+
+    this.sqWidth += this.substractWidth ? -change : change;
   }
 }

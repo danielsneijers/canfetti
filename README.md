@@ -17,6 +17,19 @@ const myCanfetti = new Canfetti({ canvasId: 'some-canvas-id' });
 myCanfetti.startStream();
 ```
 
+The canvas is sized to fill the window. Position it behind your content, so the page stays clickable:
+
+```css
+#some-canvas-id {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: -1;
+}
+```
+
 ## API
 
 ### Constructor Options
@@ -35,6 +48,7 @@ The Canfetti constructor (e.g. `new Canfetti()`) has the following options
 | toggleStream | Toggle between starting and stopping the stream of confetti                  |
 | startBurst   | Adds listener for mouse clicks, generating a burst of confetti on each click |
 | stopBurst    | Removes the listener for mouse clicks                                        |
+| destroy      | Removes all confetti and listeners, e.g. when unmounting (not chainable)     |
 
 ### Chaining
 

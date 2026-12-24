@@ -1,20 +1,28 @@
 import BurstEmitter from './emitters/BurstEmitter';
 import StreamEmitter from './emitters/StreamEmitter';
 
+// The animation is tuned for 60fps, `frames` expresses elapsed time in 60fps frames
+const FRAME_DURATION = 1000 / 60;
+// Prevents confetti from jumping after a long pause, like a tab in the background
+const MAX_FRAMES = 3;
+
 class Canfetti {
   constructor({ canvasId = 'canfetti' } = {}) {
     this.canvas = document.getElementById(canvasId);
+
+    if (!this.canvas) {
+      throw new Error(`Canfetti: no canvas found with id "${canvasId}"`);
+    }
+
     this.canvasSize = { width: 0, height: 0 };
     this.ctx = this.canvas.getContext('2d');
     this.emitters = [];
-    this.isActive = false;
-    this.burstEnabled = false;
     this.isStreaming = false;
+    this.frameId = null;
+    this.lastFrameTime = null;
 
     this.setCanvasSize();
     window.addEventListener('resize', this.setCanvasSize);
-    window.emitters = this.emitters;
-    return this;
   }
 
   setCanvasSize = () => {
@@ -28,19 +36,11 @@ class Canfetti {
     this.ctx.scale(pixelRatio, pixelRatio);
   };
 
-  toggleStream = () => {
-    if (this.isStreaming) this.stopStream();
-    else this.startStream();
-  };
+  toggleStream = () => (this.isStreaming ? this.stopStream() : this.startStream());
 
   startStream = () => {
-    this.emitters.push(new StreamEmitter(this.ctx));
     this.isStreaming = true;
-
-    if (!this.isActive) {
-      this.isActive = true;
-      this.render();
-    }
+    this.addEmitter(new StreamEmitter(this.ctx));
 
     return this;
   };
@@ -48,15 +48,12 @@ class Canfetti {
   stopStream = () => {
     this.emitters.forEach((emitter) => emitter.stopDrawing());
     this.isStreaming = false;
+
+    return this;
   };
 
   startBurst = () => {
     window.addEventListener('click', this.addBurstEmitter);
-
-    if (!this.isActive) {
-      this.isActive = true;
-      this.render();
-    }
 
     return this;
   };
@@ -64,48 +61,55 @@ class Canfetti {
   stopBurst = () => {
     window.removeEventListener('click', this.addBurstEmitter);
 
-    if (!this.isActive) {
-      this.isActive = true;
-      this.render();
-    }
-
     return this;
   };
 
-  addBurstEmitter = ({ clientX, clientY }) => {
-    this.emitters.push(new BurstEmitter(this.ctx, clientX, clientY));
+  destroy = () => {
+    this.stopStream();
+    this.stopBurst();
+    window.removeEventListener('resize', this.setCanvasSize);
+    window.cancelAnimationFrame(this.frameId);
 
-    if (!this.isActive) {
-      this.isActive = true;
-      this.render();
-    }
+    this.emitters = [];
+    this.frameId = null;
+    this.lastFrameTime = null;
+    this.clearCanvas();
   };
 
-  render = () => {
-    if (this.allEmittersDoneRendering) {
-      this.isActive = false;
+  addBurstEmitter = ({ clientX, clientY }) => {
+    this.addEmitter(new BurstEmitter(this.ctx, clientX, clientY));
+  };
+
+  addEmitter(emitter) {
+    this.emitters.push(emitter);
+
+    if (this.frameId === null) {
+      this.frameId = window.requestAnimationFrame(this.render);
     }
+  }
+
+  render = (now) => {
+    const frames = this.lastFrameTime === null
+      ? 1
+      : Math.min((now - this.lastFrameTime) / FRAME_DURATION, MAX_FRAMES);
+
+    this.clearCanvas();
+    this.emitters.forEach((emitter) => emitter.drawConfetti(frames));
+    this.emitters = this.emitters.filter((emitter) => !emitter.isDoneRendering);
 
     if (this.emitters.length) {
-      const { width, height } = this.canvasSize;
-
-      this.ctx.clearRect(0, 0, width, height);
-      this.emitters.forEach(this.drawEmitterParticles);
-
-      window.requestAnimationFrame(this.render);
-    }
-  };
-
-  drawEmitterParticles = (emitter, index) => {
-    if (emitter.isDoneRendering) {
-      this.emitters.splice(index, 1);
+      this.lastFrameTime = now;
+      this.frameId = window.requestAnimationFrame(this.render);
     } else {
-      emitter.drawConfetti();
+      this.lastFrameTime = null;
+      this.frameId = null;
     }
   };
 
-  get allEmittersDoneRendering() {
-    return this.emitters.every((emitter) => emitter.isDoneRendering);
+  clearCanvas() {
+    const { width, height } = this.canvasSize;
+
+    this.ctx.clearRect(0, 0, width, height);
   }
 }
 
