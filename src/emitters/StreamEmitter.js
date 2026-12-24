@@ -1,5 +1,5 @@
-import BaseEmitter from './BaseEmitter';
 import ConfettiParticle from '../ConfettiParticle';
+import BaseEmitter from './BaseEmitter';
 
 const PARTICLES_PER_FRAME = 4;
 

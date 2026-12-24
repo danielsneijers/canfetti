@@ -1,22 +1,32 @@
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 import Canfetti from '../Canfetti';
 
 const mockCtx = {
-  save: jest.fn(),
-  scale: jest.fn(),
-  clearRect: jest.fn(),
-  translate: jest.fn(),
-  rotate: jest.fn(),
+  save: vi.fn(),
+  scale: vi.fn(),
+  clearRect: vi.fn(),
+  translate: vi.fn(),
+  rotate: vi.fn(),
   fillStyle: '#fff',
-  fillRect: jest.fn(),
-  restore: jest.fn(),
+  fillRect: vi.fn(),
+  restore: vi.fn(),
   canvas: {
     scrollHeight: 100,
   },
 };
 
 const mockCanvas = {
-  getContext: jest.fn(() => mockCtx),
-  setAttribute: jest.fn(),
+  getContext: vi.fn(() => mockCtx),
+  setAttribute: vi.fn(),
 };
 
 describe('Canfetti', () => {
@@ -40,17 +50,16 @@ describe('Canfetti', () => {
 
   const moveOutOfViewport = (emitter) => {
     emitter.particlesArray.forEach((particle) => {
-      // eslint-disable-next-line no-param-reassign
       particle.position.y = 9999;
     });
   };
 
   beforeAll(() => {
-    getElementSpy = jest
+    getElementSpy = vi
       .spyOn(document, 'getElementById')
       .mockImplementation(() => mockCanvas);
 
-    eventListenerSpy = jest.spyOn(window, 'addEventListener');
+    eventListenerSpy = vi.spyOn(window, 'addEventListener');
   });
 
   beforeEach(() => {
@@ -59,11 +68,11 @@ describe('Canfetti', () => {
 
     now = 0;
     frameCallbacks = [];
-    window.requestAnimationFrame = jest.fn((callback) => {
+    window.requestAnimationFrame = vi.fn((callback) => {
       frameCallbacks.push(callback);
       return frameCallbacks.length;
     });
-    window.cancelAnimationFrame = jest.fn(() => {
+    window.cancelAnimationFrame = vi.fn(() => {
       frameCallbacks = [];
     });
 
@@ -169,7 +178,7 @@ describe('Canfetti', () => {
       click();
 
       const [first, second] = confetti.emitters;
-      const drawSpy = jest.spyOn(second, 'drawConfetti');
+      const drawSpy = vi.spyOn(second, 'drawConfetti');
 
       nextFrame();
       moveOutOfViewport(first);
@@ -196,7 +205,7 @@ describe('Canfetti', () => {
   describe('timing', () => {
     it('passes elapsed time in 60fps frames, capped after a pause', () => {
       confetti.startStream();
-      const drawSpy = jest.spyOn(confetti.emitters[0], 'drawConfetti');
+      const drawSpy = vi.spyOn(confetti.emitters[0], 'drawConfetti');
 
       nextFrame();
       nextFrame(1000 / 120);

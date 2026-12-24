@@ -1,6 +1,7 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import BaseEmitter from '../BaseEmitter';
 
-const createParticle = (inViewport) => ({ inViewport, draw: jest.fn() });
+const createParticle = (inViewport) => ({ inViewport, draw: vi.fn() });
 
 describe('BaseEmitter', () => {
   let visible;
@@ -19,8 +20,12 @@ describe('BaseEmitter', () => {
     it('only draws particles in the viewport', () => {
       baseEmitter.drawConfetti(2);
 
-      visible.forEach(({ draw }) => expect(draw).toHaveBeenCalledWith(2));
-      hidden.forEach(({ draw }) => expect(draw).not.toHaveBeenCalled());
+      visible.forEach(({ draw }) => {
+        expect(draw).toHaveBeenCalledWith(2);
+      });
+      hidden.forEach(({ draw }) => {
+        expect(draw).not.toHaveBeenCalled();
+      });
     });
 
     it('removes particles that left the viewport', () => {

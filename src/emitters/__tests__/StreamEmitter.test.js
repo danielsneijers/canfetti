@@ -1,13 +1,13 @@
-// tslint:disable:no-string-literal no-any
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import StreamEmitter from '../StreamEmitter';
 
 const mockCtx = {
-  save: jest.fn(),
-  translate: jest.fn(),
-  rotate: jest.fn(),
+  save: vi.fn(),
+  translate: vi.fn(),
+  rotate: vi.fn(),
   fillStyle: '#fff',
-  fillRect: jest.fn(),
-  restore: jest.fn(),
+  fillRect: vi.fn(),
+  restore: vi.fn(),
   canvas: {
     scrollHeight: 100,
     width: 100,
@@ -19,10 +19,10 @@ describe('StreamEmitter', () => {
 
   beforeEach(() => {
     streamEmitter = new StreamEmitter(mockCtx);
-    streamEmitter.addNewParticlesToStream = jest.fn();
+    streamEmitter.addNewParticlesToStream = vi.fn();
   });
 
-  it('adds an initial stream of particles on inti', () => {
+  it('adds an initial stream of particles on init', () => {
     expect(streamEmitter.particlesArray.length).toBe(100);
   });
 
@@ -38,7 +38,7 @@ describe('StreamEmitter', () => {
       expect(streamEmitter.addNewParticlesToStream).toHaveBeenCalledTimes(4);
     });
 
-    it('adds new particles as long as it should render', () => {
+    it('stops adding new particles after stopDrawing', () => {
       expect(streamEmitter.addNewParticlesToStream).not.toHaveBeenCalled();
 
       streamEmitter.drawConfetti();

@@ -1,10 +1,10 @@
+import Vector from './models/Vector';
 import { randomColor } from './utils/colors';
 import {
   degreeToRadian,
   randomCircumference,
   randomNumberBetween0andX,
 } from './utils/math';
-import Vector from './models/Vector';
 
 export default class ConfettiParticle {
   constructor(ctx, x = 0, y = 0) {

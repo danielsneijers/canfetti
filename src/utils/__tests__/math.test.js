@@ -1,4 +1,4 @@
-// tslint:disable:no-any
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
   degreeToRadian,
   randomCircumference,
@@ -9,8 +9,8 @@ describe('math', () => {
   describe('degreeToRadian', () => {
     it('converts angles in degrees to radians', () => {
       expect(degreeToRadian(1)).toBe(0.017453292519943295);
-      expect(degreeToRadian(180)).toBe(3.141592653589793);
-      expect(degreeToRadian(360)).toBe(6.283185307179586);
+      expect(degreeToRadian(180)).toBe(Math.PI);
+      expect(degreeToRadian(360)).toBe(Math.PI * 2);
     });
   });
 
@@ -18,7 +18,7 @@ describe('math', () => {
     let spy;
 
     beforeAll(() => {
-      spy = jest
+      spy = vi
         .spyOn(Math, 'random')
         .mockImplementation(() => 0.6522531586373328);
     });
@@ -29,7 +29,7 @@ describe('math', () => {
 
     it('returns a random circumference number', () => {
       expect(randomCircumference()).toBe(4.098227462911566);
-      expect(global.Math.random).toHaveBeenCalledTimes(1);
+      expect(Math.random).toHaveBeenCalledTimes(1);
     });
   });
 

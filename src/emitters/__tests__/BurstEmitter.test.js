@@ -1,13 +1,13 @@
-// tslint:disable:no-string-literal no-any
+import { describe, expect, it, vi } from 'vitest';
 import BurstEmitter from '../BurstEmitter';
 
 const mockCtx = {
-  save: jest.fn(),
-  translate: jest.fn(),
-  rotate: jest.fn(),
+  save: vi.fn(),
+  translate: vi.fn(),
+  rotate: vi.fn(),
   fillStyle: '#fff',
-  fillRect: jest.fn(),
-  restore: jest.fn(),
+  fillRect: vi.fn(),
+  restore: vi.fn(),
   canvas: {
     scrollHeight: 100,
   },

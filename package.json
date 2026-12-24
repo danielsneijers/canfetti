@@ -1,48 +1,36 @@
 {
   "name": "canfetti",
   "version": "1.0.0",
-  "main": "dist/canfetti.js",
+  "description": "Lightweight HTML5 canvas confetti",
   "license": "MIT",
+  "main": "dist/canfetti.js",
+  "module": "dist/canfetti.mjs",
+  "exports": {
+    ".": {
+      "import": "./dist/canfetti.mjs",
+      "default": "./dist/canfetti.js"
+    }
+  },
+  "files": [
+    "dist/canfetti.js",
+    "dist/canfetti.mjs"
+  ],
   "scripts": {
-    "start": "NODE_ENV=development webpack-dev-server --hot --inline -d",
-    "build": "NODE_ENV=production webpack -p",
+    "start": "vite",
+    "build": "vite build && vite build --mode lib",
+    "preview": "vite preview",
     "deploy": "git subtree push --prefix dist origin gh-pages",
-    "lint": "eslint --fix 'src/**/*.js'",
-    "prettier": "prettier --trailing-comma es5 --single-quote --write 'src/**/*.js'",
-    "precommit": "lint-staged",
-    "test": "jest"
+    "lint": "biome check",
+    "format": "biome check --write",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepare": "husky"
   },
   "devDependencies": {
-    "@babel/core": "^7.11.1",
-    "@babel/plugin-proposal-class-properties": "^7.10.4",
-    "@babel/preset-env": "^7.11.0",
-    "babel-eslint": "^10.1.0",
-    "babel-loader": "^8.1.0",
-    "eslint": "7.9.0",
-    "eslint-config-airbnb-base": "14.2.0",
-    "eslint-plugin-import": "^2.21.2",
-    "html-webpack-plugin": "^4.3.0",
-    "husky": "^4.2.5",
-    "jest": "^26.4.0",
-    "lint-staged": "^10.2.11",
-    "npm-run-all": "^4.1.5",
-    "prettier": "^2.0.5",
-    "source-map-loader": "^1.0.1",
-    "uglifyjs-webpack-plugin": "^2.2.0",
-    "webpack": "^4.44.1",
-    "webpack-cli": "^3.3.12",
-    "webpack-dev-server": "^3.11.0"
-  },
-  "lint-staged": {
-    "*.js": [
-      "npm run prettier --",
-      "npm run lint --"
-    ]
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged && npm test",
-      "pre-push": "npm test"
-    }
+    "@biomejs/biome": "^2.6.12",
+    "happy-dom": "^21.0.4",
+    "husky": "^9.1.7",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   }
 }

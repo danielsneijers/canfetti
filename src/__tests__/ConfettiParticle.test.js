@@ -1,14 +1,24 @@
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest';
 import ConfettiParticle from '../ConfettiParticle';
 
-jest.mock('../utils/colors.js');
+vi.mock('../utils/colors.js');
 
 const mockCtx = {
-  save: jest.fn(),
-  translate: jest.fn(),
-  rotate: jest.fn(),
+  save: vi.fn(),
+  translate: vi.fn(),
+  rotate: vi.fn(),
   fillStyle: '#fff',
-  fillRect: jest.fn(),
-  restore: jest.fn(),
+  fillRect: vi.fn(),
+  restore: vi.fn(),
   canvas: {
     scrollHeight: 100,
   },
@@ -19,11 +29,11 @@ describe('ConfettiParticle', () => {
   let particleOutViewport;
 
   beforeAll(() => {
-    global.Math.random = jest.fn(() => 0.6522531586373328);
+    vi.spyOn(Math, 'random').mockReturnValue(0.6522531586373328);
   });
 
   afterAll(() => {
-    global.Math.random.mockRestore();
+    Math.random.mockRestore();
   });
 
   beforeEach(() => {
@@ -32,7 +42,7 @@ describe('ConfettiParticle', () => {
   });
 
   afterEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('constructor', () => {

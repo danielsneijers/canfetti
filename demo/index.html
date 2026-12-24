@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title><%= htmlWebpackPlugin.options.title %></title>
+    <title>Canfetti 🎊</title>
     <style media="screen">
       html,
       body,
@@ -49,7 +49,7 @@
         position: absolute;
         width: 100%;
         height: 100vh;
-        z-index: -1; /* TODO: mention this in the documentation */
+        z-index: -1;
       }
 
       h1 {
@@ -73,6 +73,15 @@
 
       .button:hover {
         background: #16a085;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
       }
 
       .hidden {
@@ -123,11 +132,11 @@
         }
       }
       @media (max-width: 500px) {
-        .github-corner:hover .octo-arm {
-          animation: none;
-        }
         .github-corner .octo-arm {
           animation: octocat-wave 560ms ease-in-out;
+        }
+        .github-corner:hover .octo-arm {
+          animation: none;
         }
       }
 
@@ -142,8 +151,8 @@
     <canvas id="canfetti"></canvas>
     <div class="controls">
       <h1>Canfetti 🎊</h1>
-      <button id="startButton" class="button">Click to celebrate</button>
-      <button id="stopButton" class="button hidden">Stop</button>
+      <button type="button" id="startButton" class="button">Click to celebrate</button>
+      <button type="button" id="stopButton" class="button hidden">Stop</button>
       <label id="burstToggle-label">
         <input id="burstToggle" type="checkbox" name="Burst toggle" checked />
         Celebrate on mouse clicks
@@ -152,9 +161,9 @@
     <a
       href="https://github.com/danielsneijers/canfetti"
       class="github-corner"
-      aria-label="View source on GitHub"
       target="_blank"
     >
+      <span class="visually-hidden">View source on GitHub</span>
       <svg width="80" height="80" viewBox="0 0 250 250" aria-hidden="true">
         <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
         <path
@@ -170,5 +179,6 @@
         ></path>
       </svg>
     </a>
+    <script type="module" src="./index.js"></script>
   </body>
 </html>

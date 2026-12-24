@@ -1,4 +1,4 @@
-import 'jest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import Vector from '../Vector';
 
 describe(Vector.name, () => {

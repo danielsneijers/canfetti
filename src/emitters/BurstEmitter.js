@@ -1,5 +1,5 @@
-import BaseEmitter from './BaseEmitter';
 import ConfettiParticle from '../ConfettiParticle';
+import BaseEmitter from './BaseEmitter';
 
 export default class BurstEmitter extends BaseEmitter {
   constructor(ctx, centerX, centerY) {
