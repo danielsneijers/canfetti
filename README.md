@@ -6,14 +6,26 @@ Celebrate _right now_ at the [demo page](https://danielsneijers.github.io/canfet
 
 ![Canfetti demo](/demo/canfetti-demo.gif?raw=true)
 
-## Basic example
+## Installation
 
-Copy a build from the [dist](/dist) folder into your project: `canfetti.mjs` for `import`, or `canfetti.js` for `require` and `<script>` tags (available as the global `Canfetti`).
+```sh
+npm install canfetti-js
+```
+
+Or use a script tag, which makes `Canfetti` available as a global:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/canfetti-js@1"></script>
+```
+
+TypeScript types are included.
+
+## Basic example
 
 Using the code snippet below will render a full screen stream of confetti on a canvas.
 
 ```js
-import Canfetti from './canfetti.mjs';
+import Canfetti from 'canfetti-js';
 
 const myCanfetti = new Canfetti({ canvasId: 'some-canvas-id' });
 
