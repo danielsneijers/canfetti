@@ -1,19 +1,43 @@
 {
-  "name": "canfetti",
+  "name": "canfetti-js",
   "version": "1.0.0",
-  "description": "Lightweight HTML5 canvas confetti",
+  "description": "Lightweight, dependency-free confetti on an HTML5 canvas",
+  "keywords": [
+    "confetti",
+    "canvas",
+    "animation",
+    "celebration",
+    "particles",
+    "party"
+  ],
+  "homepage": "https://danielsneijers.github.io/canfetti/",
+  "bugs": "https://github.com/danielsneijers/canfetti/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/danielsneijers/canfetti.git"
+  },
   "license": "MIT",
+  "author": "Daniel Sneijers",
+  "sideEffects": false,
   "main": "dist/canfetti.js",
   "module": "dist/canfetti.mjs",
+  "types": "types/canfetti.d.ts",
   "exports": {
     ".": {
-      "import": "./dist/canfetti.mjs",
-      "default": "./dist/canfetti.js"
+      "import": {
+        "types": "./types/canfetti.d.mts",
+        "default": "./dist/canfetti.mjs"
+      },
+      "default": {
+        "types": "./types/canfetti.d.ts",
+        "default": "./dist/canfetti.js"
+      }
     }
   },
   "files": [
     "dist/canfetti.js",
-    "dist/canfetti.mjs"
+    "dist/canfetti.mjs",
+    "types"
   ],
   "scripts": {
     "start": "vite",
@@ -24,7 +48,8 @@
     "format": "biome check --write",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepare": "husky"
+    "prepare": "husky",
+    "prepublishOnly": "npm run lint && npm test && npm run build"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.12",
