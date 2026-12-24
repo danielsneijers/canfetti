@@ -5,9 +5,9 @@ export default class Vector {
     return this;
   }
 
-  add({ x, y }) {
-    this.x += x;
-    this.y += y;
+  add({ x, y }, scale = 1) {
+    this.x += x * scale;
+    this.y += y * scale;
     return this;
   }
 

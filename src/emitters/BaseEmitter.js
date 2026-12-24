@@ -3,14 +3,10 @@ export default class BaseEmitter {
 
   particlesAmount = 200;
 
-  particlesOutViewport = 0;
-
   shouldRender = true;
 
   get isDoneRendering() {
-    return this.particlesArray.length
-      ? this.particlesArray.length === this.particlesOutViewport
-      : false;
+    return this.particlesArray.length === 0;
   }
 
   stopDrawing() {
@@ -21,21 +17,18 @@ export default class BaseEmitter {
     this.shouldRender = true;
   }
 
-  drawConfetti() {
-    if (this.isDoneRendering) {
-      this.particlesArray = [];
-      return;
-    }
+  drawConfetti(frames = 1) {
+    let visible = 0;
 
-    this.particlesOutViewport = 0;
-    this.particlesArray.forEach(this.drawParticleWhenInViewport);
+    // Drop particles that left the viewport, in place to avoid a new array every frame
+    this.particlesArray.forEach((particle) => {
+      if (particle.inViewport) {
+        particle.draw(frames);
+        this.particlesArray[visible] = particle;
+        visible += 1;
+      }
+    });
+
+    this.particlesArray.length = visible;
   }
-
-  drawParticleWhenInViewport = (particle) => {
-    if (!particle.inViewport) {
-      this.particlesOutViewport += 1;
-    }
-
-    particle.draw();
-  };
 }
